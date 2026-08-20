@@ -34,7 +34,6 @@
 .hover-button::before { content: ''; position: absolute; inset: 0; border-radius: 1px; background: var(--ink); transition: all .3s ease-in-out; z-index: 0; }
 .hover-button-label { position: relative; z-index: 3; grid-column: 1 / -1; grid-row: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; pointer-events: none; }
 .hover-button-label svg { width: 14px; }
-.hover-button:hover::after { content: 'Click'; position: absolute; top: -150%; left: 50%; transform: translateX(-50%); color: #f19c2b; font-size: 24px; font-weight: 900; white-space: nowrap; }
 .hover-button.zone-1:hover, .hover-button.zone-2:hover { transform: rotateX(15deg) rotateY(-15deg); }
 .hover-button:has(.zone-1:hover), .hover-button:has(.zone-2:hover) { transform: rotateX(15deg) rotateY(-15deg); box-shadow: -2px -2px #18181888; }
 .hover-button:has(.zone-3:hover) { transform: rotateX(15deg) rotateY(15deg); box-shadow: 2px -2px #18181888; }
