@@ -13,3 +13,36 @@
 .site-footer { border-top: 1px solid var(--line); }.footer-top { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 25px; align-items: start; padding-block: 45px; }.footer-top > p { color: var(--muted); font: 10px 'IBM Plex Mono', monospace; margin: 4px 0; }.footer-links { display: flex; justify-content: end; flex-wrap: wrap; gap: 12px 18px; color: var(--muted); font: 10px 'IBM Plex Mono', monospace; }.footer-links a:hover { color: var(--red); }.footer-bottom { display: flex; justify-content: space-between; padding-block: 18px 28px; border-top: 1px solid var(--line); color: var(--muted); font: 10px 'IBM Plex Mono', monospace; }
 @media (max-width: 850px) { .hero { grid-template-columns: 1fr .8fr; gap: 30px; }.hero h1 { font-size: clamp(48px, 8vw, 72px); }.strip-inner { flex-wrap: wrap; padding-block: 25px; }.place { min-width: 100px; }.featured-work, .download-inner, .about-section { grid-template-columns: 1fr; gap: 50px; }.capability-grid { grid-template-columns: repeat(2, 1fr); }.reason-grid { gap: 20px; }.footer-top { grid-template-columns: 1fr 1fr; }.footer-links { grid-column: span 2; justify-content: start; } }
 @media (max-width: 620px) { .container, .site-nav { width: calc(100% - 34px); }.site-nav { height: 72px; }.menu-button { display: block; }.nav-links { display: none; position: absolute; top: 62px; left: 0; right: 0; padding: 20px; background: var(--paper); border: 1px solid var(--ink); flex-direction: column; align-items: stretch; gap: 17px; }.nav-links.open { display: flex; }.nav-cta { justify-content: space-between; }.hero { min-height: auto; display: flex; flex-direction: column; align-items: stretch; padding-block: 70px 90px; }.hero h1 { font-size: clamp(48px, 14vw, 70px); }.hero-intro { font-size: 15px; }.hero-note { margin-top: 42px; }.hero-art { height: 350px; margin-top: 20px; }.art-frame { width: min(78vw, 330px); }.strip-inner { display: grid; grid-template-columns: 1fr 1fr; }.strip-label { grid-column: span 2; }.section, .about-section { padding-block: 90px; }.section-intro h2, .about-section h2, .download-inner h2 { font-size: 47px; }.featured-work { margin-top: 48px; }.work-art { min-height: 290px; }.work-copy { padding: 34px 24px; }.work-copy h3 { font-size: 38px; margin-top: 44px; }.work-meta { align-items: flex-start; flex-direction: column; }.capabilities-section { padding-block: 90px; }.capability-grid { grid-template-columns: 1fr; margin-top: 48px; }.capability-grid article { min-height: 210px; }.reasons-section { padding-block: 90px; }.reasons-section h2 { margin-bottom: 50px; }.reason-grid { grid-template-columns: 1fr; }.reason-grid article { min-height: 190px; }.reason-grid h3 { margin-top: 32px; }.download-section { padding-block: 80px; }.download-inner { gap: 40px; }.footer-top { grid-template-columns: 1fr; }.footer-links { grid-column: auto; }.footer-bottom { flex-direction: column; gap: 10px; } }
+
+.hero-3d-art { isolation: isolate; overflow: visible; }
+.hero-scene { position: absolute; inset: -24px -46px -28px -30px; z-index: -1; background: radial-gradient(circle at 52% 46%, rgba(49, 92, 59, .35), transparent 58%); }
+.hero-scene canvas { display: block; width: 100% !important; height: 100% !important; }
+.hero-3d-frame { width: min(100%, 350px); aspect-ratio: 1 / 1.08; border: 1px solid var(--ink); position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; transform: rotate(3deg); background: rgba(23, 25, 22, .12); box-shadow: 15px 15px 0 var(--red); pointer-events: none; }
+.hero-3d-frame span, .hero-3d-frame small { color: var(--paper); font: 9px 'IBM Plex Mono', monospace; letter-spacing: .1em; }
+.hero-3d-frame strong { color: var(--paper); font-size: 42px; line-height: .9; font-weight: 500; letter-spacing: -.06em; }
+.hero-3d-frame em { color: #63e6e2; font-style: normal; }
+.hero-3d-frame small { color: #c4bbff; }
+.hero-3d-art .art-caption { z-index: 2; bottom: 8px; left: 0; }
+
+@media (max-width: 620px) { .hero-scene { inset: -18px -24px -20px -18px; }.hero-3d-frame { width: min(78vw, 330px); }.hero-3d-frame strong { font-size: 36px; } }
+
+.hover-button { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); grid-template-areas: 'zone-1 zone-2 zone-3' 'zone-4 zone-5 zone-6'; width: 135px; height: 47px; padding: 0; perspective: 800px; border: 3px solid var(--ink); border-radius: 4px; background: transparent; color: var(--paper); font: 11px 'IBM Plex Mono', monospace; transition: transform .3s ease-in-out; }
+.hover-button:active { transform: scale(.95); }
+.hover-button-zones { position: absolute; inset: 0; display: contents; z-index: 2; }
+.hover-button-zone { position: relative; z-index: 2; width: 100%; height: 100%; }
+.zone-1 { grid-area: zone-1; }.zone-2 { grid-area: zone-2; }.zone-3 { grid-area: zone-3; }.zone-4 { grid-area: zone-4; }.zone-5 { grid-area: zone-5; }.zone-6 { grid-area: zone-6; }
+.hover-button::before { content: ''; position: absolute; inset: 0; border-radius: 1px; background: var(--ink); transition: all .3s ease-in-out; z-index: 0; }
+.hover-button-label { position: relative; z-index: 3; grid-column: 1 / -1; grid-row: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; pointer-events: none; }
+.hover-button-label svg { width: 14px; }
+.hover-button:hover::after { content: 'Click'; position: absolute; top: -150%; left: 50%; transform: translateX(-50%); color: #f19c2b; font-size: 24px; font-weight: 900; white-space: nowrap; }
+.hover-button.zone-1:hover, .hover-button.zone-2:hover { transform: rotateX(15deg) rotateY(-15deg); }
+.hover-button:has(.zone-1:hover), .hover-button:has(.zone-2:hover) { transform: rotateX(15deg) rotateY(-15deg); box-shadow: -2px -2px #18181888; }
+.hover-button:has(.zone-3:hover) { transform: rotateX(15deg) rotateY(15deg); box-shadow: 2px -2px #18181888; }
+.hover-button:has(.zone-4:hover) { transform: rotateX(-15deg) rotateY(-15deg); box-shadow: -2px 2px #18181888; }
+.hover-button:has(.zone-6:hover) { transform: rotateX(-15deg) rotateY(15deg); box-shadow: 2px 2px #18181888; }
+.hover-button.button-light { border-color: var(--paper); color: var(--ink); }
+.hover-button.button-light::before { background: var(--paper); }
+.hover-button.button-light:hover::after { color: var(--red); }
+.nav-cta.hover-button { width: 135px; height: 34px; border-width: 0 0 1px; border-radius: 0; color: var(--ink); }
+.nav-cta.hover-button::before { background: transparent; }
+.nav-cta.hover-button:hover::after { display: none; }
